@@ -20,6 +20,14 @@ const FEATURES = [
   { href: "/shop-local", title: "Shop Local — Locals Only Gifts and Goods", text: "Take a little Chattanooga home from our guide's sponsor.", img: "/brand/locals-only-logo-sm.png", alt: "Locals Only Gifts and Goods logo", contain: true },
 ];
 
+const QUICK_LINKS = [
+  { href: "/things-to-do?category=restaurants#browse", label: "Where To Eat" },
+  { href: "/things-to-do?category=shopping#browse", label: "Where To Shop" },
+  { href: "/kids", label: "Where To Go With Kids" },
+  { href: "/outdoors#trails", label: "Where To Hike" },
+  { href: "/things-to-do?category=attractions#browse", label: "What To See (Attractions)" },
+];
+
 export default async function HomePage() {
   const [neighborhoods, events] = await Promise.all([getNeighborhoods(), getUpcomingEvents()]);
   const weekAhead = Date.now() + 7 * 864e5;
@@ -33,15 +41,12 @@ export default async function HomePage() {
         eyebrow="Chattanooga, Tennessee"
         title="Welcome to Chattanooga"
         byline={<>Brought to you by <Link href="/shop-local" className="underline decoration-cream/50 underline-offset-4 hover:decoration-cream">Locals Only Gifts and Goods</Link></>}
-        subtitle="Big Views. Local Flavor. Endless Adventures."
       >
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/90 sm:text-lg">
-          Welcome to Chattanooga, Tennessee — where mountain views meet riverfront streets, outdoor adventure is always close by, and every neighborhood has a story to tell. From independent shops and unforgettable restaurants to scenic trails, historic landmarks, and family adventures, the Scenic City has a little something for everyone. Whether you're here for a weekend or you've called Chattanooga home for years, there's always something new to discover.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/things-to-do" className="btn-light">Explore Chattanooga <ArrowRight aria-hidden className="h-4 w-4" /></Link>
-          <Link href="/neighborhoods" className="btn-light">Find Your Neighborhood</Link>
-        </div>
+        <nav aria-label="Start exploring" className="mb-10 mt-8 flex flex-wrap gap-3">
+          {QUICK_LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="btn-light">{l.label} <ArrowRight aria-hidden className="h-4 w-4" /></Link>
+          ))}
+        </nav>
       </PageHero>
 
       <section className="container-page -mt-10 relative z-10 grid gap-4 md:grid-cols-[1fr_1.4fr]">
