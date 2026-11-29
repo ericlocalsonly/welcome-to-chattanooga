@@ -5331,5 +5331,86 @@
   },
   "setting": "indoor",
   "price": "$$"
+ },
+ {
+  "id": "pizza-bros-northshore",
+  "name": "Pizza Bros (Northshore)",
+  "categories": [
+   "restaurants"
+  ],
+  "neighborhoods": [
+   "northshore"
+  ],
+  "description": "Local New York-style pizzeria run by Chattanooga-born twin brothers, with whole pies and slices, house meatballs, wings and local beer.",
+  "address": "501 Cherokee Blvd, Chattanooga, TN 37405",
+  "lat": 35.0672265,
+  "lng": -85.3150152,
+  "verification": {
+   "status": "verified",
+   "lastVerified": "2026-11-29",
+   "sources": [
+    "https://www.slicelife.com/restaurants/tn/chattanooga/37405/pizza-bros/menu/",
+    "https://noogatoday.6amcity.com/north-chattanooga-pizza-chattanooga-food"
+   ],
+   "notes": "Added Nov 29, 2026 as a Kristen Knows a Spot pick. Address and phone from Slice and Google listing. Other locations include 1817 Broad St (Southside). Official website not confirmed. Setting not specified."
+  },
+  "active": true,
+  "phone": "(423) 269-7900",
+  "price": "$$"
+ },
+ {
+  "id": "totto-sushi-grill",
+  "name": "Totto Sushi & Grill",
+  "categories": [
+   "restaurants"
+  ],
+  "neighborhoods": [
+   "northshore"
+  ],
+  "description": "Japanese restaurant on Frazier Avenue serving sushi and specialty rolls, bento and grill plates, with a popular lunch buffet.",
+  "address": "330 Frazier Ave Ste 124, Chattanooga, TN 37405",
+  "lat": 35.0619554,
+  "lng": -85.3057452,
+  "verification": {
+   "status": "verified",
+   "lastVerified": "2026-11-29",
+   "sources": [
+    "https://www.exploretock.com/totto-sushi--grill-chattanooga/faq/",
+    "https://www.wdef.com/?p=91065"
+   ],
+   "notes": "Added Nov 29, 2026 as a Kristen Knows a Spot pick (\"Toto\" in the request; assumed to be Totto Sushi & Grill). Address and phone from Google listing and WDEF. Official website not confirmed. Setting not specified."
+  },
+  "active": true,
+  "phone": "(423) 508-8898",
+  "price": "$$"
+ },
+ {
+  "id": "wanderlinger-brewing",
+  "name": "WanderLinger Brewing Co.",
+  "categories": [
+   "restaurants",
+   "nightlife"
+  ],
+  "neighborhoods": [
+   "southside"
+  ],
+  "description": "Family-run craft brewery at the Chattanooga Choo Choo with house-brewed beer, a chef-driven kitchen, live music and a patio. Family friendly until 9 pm.",
+  "address": "55 Station St, Chattanooga, TN 37408",
+  "lat": 35.0369712,
+  "lng": -85.3060217,
+  "verification": {
+   "status": "verified",
+   "lastVerified": "2026-11-29",
+   "sources": [
+    "https://www.wanderlinger.com/faq",
+    "https://choochoo.com/?p=6281"
+   ],
+   "notes": "Added Nov 29, 2026 as a Kristen Knows a Spot pick. Moved from 1208 King St to 55 Station St (Choo Choo) in 2025. Patio confirmed on official FAQ."
+  },
+  "active": true,
+  "website": "https://www.wanderlinger.com",
+  "phone": "(423) 269-7979",
+  "setting": "both",
+  "price": "$$"
  }
 ]

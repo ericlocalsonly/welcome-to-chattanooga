@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, MapPin, Star } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/PageHero";
 import { WeatherWidget } from "@/components/weather/WeatherWidget";
 import { EventCard } from "@/components/events/EventCard";
-import { getNeighborhoods, getUpcomingEvents } from "@/lib/data";
+import { getNeighborhoods, getPlaces, getUpcomingEvents } from "@/lib/data";
 
 export const revalidate = 300;
 
@@ -28,8 +28,13 @@ const QUICK_LINKS = [
   { href: "/things-to-do?category=attractions#browse", label: "What To See (Attractions)" },
 ];
 
+/** Kristen's staff picks, in the order she listed them. */
+const KRISTEN_PICKS = ["tonys-pasta-shop", "be-caffeinated-northshore", "pizza-bros-northshore", "basecamp", "totto-sushi-grill", "wanderlinger-brewing", "honey-seed"];
+
 export default async function HomePage() {
-  const [neighborhoods, events] = await Promise.all([getNeighborhoods(), getUpcomingEvents()]);
+  const [neighborhoods, events, places] = await Promise.all([getNeighborhoods(), getUpcomingEvents(), getPlaces()]);
+  const hoodName = Object.fromEntries(neighborhoods.map((n) => [n.slug, n.name]));
+  const picks = KRISTEN_PICKS.map((id) => places.find((p) => p.id === id && p.active !== false)).filter((p): p is NonNullable<typeof p> => !!p);
   const weekAhead = Date.now() + 7 * 864e5;
   const thisWeek = events.filter((e) => new Date(e.startsAt).getTime() <= weekAhead).slice(0, 3);
 
@@ -49,7 +54,36 @@ export default async function HomePage() {
         </nav>
       </PageHero>
 
-      <section className="container-page -mt-10 relative z-10 grid gap-4 md:grid-cols-[1fr_1.4fr]">
+      <section className="container-page relative z-10 -mt-10" aria-labelledby="kristen">
+        <div className="card grid gap-6 overflow-hidden p-6 sm:p-8 md:grid-cols-[220px_1fr] md:items-start">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/kristen.jpg" alt="Kristen smiling and holding two bottles, in front of a mural of the Walnut Street Bridge" loading="lazy" className="mx-auto aspect-[4/5] w-48 rounded-2xl object-cover md:mx-0 md:w-full" />
+          <div>
+            <p className="eyebrow">Staff Recommendation</p>
+            <h2 id="kristen" className="mt-1 text-3xl font-semibold">Kristen Knows a Spot</h2>
+            <p className="mt-2 leading-relaxed text-charcoal-600">
+              Nobody knows Chattanooga like a local. Check out Kristen's favorite spots for delicious eats, good vibes, and hidden gems.
+            </p>
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {picks.map((p) => (
+                <li key={p.id}>
+                  <Link href={`/places/${p.id}`} className="group flex items-center gap-3 rounded-xl border border-charcoal/10 bg-white/60 px-4 py-3 transition hover:border-river-700/40 hover:bg-white">
+                    <MapPin aria-hidden className="h-4 w-4 shrink-0 text-river-700" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-forest group-hover:underline">{p.name}</span>
+                      {p.neighborhoods[0] && <span className="block text-xs text-charcoal-400">{hoodName[p.neighborhoods[0]] ?? ""}</span>}
+                    </span>
+                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0 text-charcoal-400" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <section className="container-page mt-6 grid gap-4 md:grid-cols-[1fr_1.4fr]">
         <WeatherWidget />
         <div className="card p-5">
           <div className="flex items-center justify-between">
@@ -70,6 +104,7 @@ export default async function HomePage() {
           )}
         </div>
       </section>
+
 
       <section className="container-page mt-20" aria-labelledby="start">
         <SectionHeading id="start" eyebrow="Start here" title="Find your Chattanooga" intro="Pick a path. Every card leads somewhere worth your afternoon." />
