@@ -59,7 +59,7 @@ export default async function NeighborhoodPage({ params }: { params: Promise<{ s
           )}
           {featured.length > 0 && (
             <div className="card p-6">
-              <h2 className="text-xl font-semibold">Featured</h2>
+              <h2 className="text-xl font-semibold">Staff Recommendations</h2>
               <ul className="mt-3 space-y-2">
                 {featured.map((p) => <li key={p.id}><Link className="font-medium text-river-700 underline" href={`/places/${p.id}`}>{p.name}</Link></li>)}
               </ul>

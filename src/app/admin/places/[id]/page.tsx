@@ -66,7 +66,7 @@ export default async function EditPlace({ params }: { params: Promise<{ id: stri
           <label className="sm:col-span-2"><span className="label">Sources (one URL per line)</span><textarea name="sources" rows={3} defaultValue={p?.verification.sources.join("\n")} className="input" /></label>
           <label className="sm:col-span-2"><span className="label">Notes for editors</span><textarea name="verification_notes" rows={2} defaultValue={p?.verification.notes} className="input" /></label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={p?.active ?? true} className="h-5 w-5 accent-forest" />Show on the public site (uncheck to hide a closed business)</label>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="featured" defaultChecked={p?.featured} className="h-5 w-5 accent-forest" />Featured</label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="featured" defaultChecked={p?.featured} className="h-5 w-5 accent-forest" />Staff Recommendation <span className="text-charcoal-400">(shown in the default list on Things to Do)</span></label>
         </section>
         <div className="flex flex-wrap gap-3"><button className="btn-primary">Save listing</button></div>
       </form>
