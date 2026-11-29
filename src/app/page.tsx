@@ -57,7 +57,7 @@ export default async function HomePage() {
       <section className="container-page relative z-10 -mt-10" aria-labelledby="kristen">
         <div className="card grid gap-6 overflow-hidden p-6 sm:p-8 md:grid-cols-[220px_1fr] md:items-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/kristen.jpg" alt="Kristen smiling and holding two bottles, in front of a mural of the Walnut Street Bridge" loading="lazy" className="mx-auto aspect-[4/5] w-48 rounded-2xl object-cover md:mx-0 md:w-full" />
+          <img src="/images/kristen-2.jpg" alt="Kristen smiling and holding two bottles of Struggle Bus Bloody Mary mix in front of a Walnut Street Bridge mural" loading="lazy" className="mx-auto aspect-[4/5] w-48 rounded-2xl object-cover md:mx-0 md:w-full" />
           <div>
             <p className="eyebrow">Staff Recommendation</p>
             <h2 id="kristen" className="mt-1 text-3xl font-semibold">Kristen Knows a Spot</h2>
