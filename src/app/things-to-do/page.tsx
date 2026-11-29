@@ -41,9 +41,9 @@ export default async function ThingsToDo({ searchParams }: { searchParams: Promi
         </ul>
       </section>
       <section className="container-page mt-16" aria-labelledby="browse">
-        <SectionHeading id="browse" eyebrow="Browse" title={active ? CATEGORIES[active].label : "Local favorites"} />
+        <SectionHeading id="browse" eyebrow="Browse" title={active ? CATEGORIES[active].label : "Staff Recommendations"} />
         <nav aria-label="Browse by category" className="mb-6 flex flex-wrap gap-2">
-          <Link href="/things-to-do" className={!active ? "chip-on" : "chip-off"} aria-current={!active ? "page" : undefined}>Featured</Link>
+          <Link href="/things-to-do" className={!active ? "chip-on" : "chip-off"} aria-current={!active ? "page" : undefined}>Staff Recommendations</Link>
           {CATEGORY_KEYS.map((k) => (
             <Link key={k} href={`/things-to-do?category=${k}`} className={active === k ? "chip-on" : "chip-off"} aria-current={active === k ? "page" : undefined}>
               <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: CATEGORIES[k].color }} />{CATEGORIES[k].label}

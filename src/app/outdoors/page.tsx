@@ -19,7 +19,7 @@ export default async function OutdoorsPage() {
         <Link href="/outdoors/riverwalk" className="card group block overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/chattanooga-sign-sm.jpg" alt="" className="h-40 w-full object-cover" />
-          <div className="p-5"><p className="eyebrow">Featured</p><h2 className="mt-1 text-2xl font-semibold group-hover:underline">The Tennessee Riverwalk</h2><p className="mt-1 text-sm text-charcoal-600">Access points, parking, and family-friendly stretches.</p></div>
+          <div className="p-5"><p className="eyebrow">Staff Recommendation</p><h2 className="mt-1 text-2xl font-semibold group-hover:underline">The Tennessee Riverwalk</h2><p className="mt-1 text-sm text-charcoal-600">Access points, parking, and family-friendly stretches.</p></div>
         </Link>
       </section>
       <section className="container-page mt-12" aria-labelledby="trails">
